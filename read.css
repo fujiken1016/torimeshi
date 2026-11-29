@@ -94,7 +94,7 @@ td{color:#d8dde6}
 
 /* 2026-10-29 週次デザイン（K26/K30）：見出しは文節で折った上で行を均す／パンくず・ロゴのタップ標的を48pxに */
 h1,h2,h3,.h1s,.pcard .pt{text-wrap:balance}
-.nav .logo,.crumb a{display:inline-flex;align-items:center;min-height:48px}
+.nav .logo,.crumb a{display:inline-flex;align-items:center;min-height:48px;min-width:44px}
 .crumb{margin-bottom:4px}
 p{margin-bottom:1em}
 p a,li a,td a{text-decoration:underline;text-underline-offset:3px}
