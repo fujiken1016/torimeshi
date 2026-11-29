@@ -19,7 +19,7 @@ a:hover{text-decoration:underline}
 .nav .logo{font-weight:700;font-size:16px;color:var(--ink)}
 .nav .logo b{color:var(--accent)}
 .nav .navlinks{display:flex;gap:4px 16px;font-size:14px;font-weight:700;flex-wrap:wrap}
-.nav .navlinks a{display:inline-flex;align-items:center;min-height:48px}
+.nav .navlinks a{display:inline-flex;align-items:center;min-height:48px;min-width:44px;justify-content:center}
 .nav .navlinks a{color:var(--sub)}
 
 .crumb{font-size:14px;color:var(--dim);font-weight:700;margin-bottom:10px}
