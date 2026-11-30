@@ -54,6 +54,8 @@ strong{color:var(--ink)}
 .caution p:last-child{margin-bottom:0}
 
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+/* J938(K86) 横に溢れる表の手がかり。幅が足りない表の入れ物に class="scrollhint" を付ける */
+.tablewrap.scrollhint::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub)}
 table{border-collapse:collapse;width:100%;min-width:340px;font-size:14px}
 th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 th{background:var(--card2);color:var(--sub);font-weight:700;font-size:14px;white-space:nowrap}
