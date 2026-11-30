@@ -99,3 +99,51 @@ h1,h2,h3,.h1s,.pcard .pt{text-wrap:balance}
 p{margin-bottom:1em}
 p a,li a,td a{text-decoration:underline;text-underline-offset:3px}
 .pcard,.pcard:hover{text-decoration:none}
+
+/* 2026-11-30 J923 図解（K78・K83・K86）：記事内の数値・手順・比較を図にする部品。図の数値は本文と同じ値だけを使う。375px で崩れない・文字は14px以上・太さは700まで */
+.vf{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
+.vf figcaption{font-size:14px;color:var(--sub);margin-top:12px;line-height:1.7}
+.vf .vt{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin:0 0 10px}
+.kfg{display:grid;grid-template-columns:1fr;gap:8px}
+.kfi{display:grid;grid-template-columns:minmax(7.2em,auto) 1fr;gap:4px 14px;align-items:center;background:var(--card2);border-radius:12px;padding:10px 14px}
+.kfn{font-size:24px;font-weight:700;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kfn small{font-size:14px;font-weight:400;color:var(--sub);margin-left:2px}
+.kfl{font-size:14px;color:var(--sub);line-height:1.55}
+.kfi.p{border-left:4px solid var(--p)}.kfi.f{border-left:4px solid var(--f)}.kfi.c{border-left:4px solid var(--c)}.kfi.m{border-left:4px solid #8a94a6}
+@media (max-width:360px){.kfn{font-size:21px}.kfi{grid-template-columns:minmax(6.4em,auto) 1fr;gap:4px 10px;padding:10px 12px}}
+@media (min-width:640px){.kfg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.bfr{display:grid;grid-template-columns:var(--bl,5em) 1fr var(--bv,4.6em);gap:8px;align-items:center;margin:9px 0}
+.bfl{font-size:14px;color:var(--ink);line-height:1.4}
+.bft{display:block;height:14px;background:var(--card2);border-radius:7px;overflow:hidden}
+.bft i{display:block;height:100%;background:var(--c);border-radius:7px}
+.bfr.p .bft i{background:var(--p)}.bfr.f .bft i{background:var(--f)}.bfr.m .bft i{background:#8a94a6}
+.bfv{font-size:14px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;line-height:1.4}
+.fls{list-style:none;padding:0;margin:0;counter-reset:fs}
+.fls li{counter-increment:fs;position:relative;background:var(--card2);border-radius:12px;padding:10px 12px 10px 48px;margin:0 0 22px;font-size:15px;line-height:1.7}
+.fls li:last-child{margin-bottom:0}
+.fls li::before{content:counter(fs);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1a0508;font-weight:700;font-size:14px;line-height:26px;text-align:center}
+.fls li:not(:last-child)::after{content:"↓";position:absolute;left:19px;bottom:-24px;color:var(--sub);font-size:16px;line-height:1}
+.fls b{color:var(--ink);font-weight:700}
+.cpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cpi{background:var(--card2);border-radius:12px;padding:12px 14px}
+.cpi .cph{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.cpi p{font-size:14px;margin:0 0 6px;line-height:1.65}
+.cpi p:last-child{margin-bottom:0}
+.cpi.p{border-left:4px solid var(--p)}.cpi.f{border-left:4px solid var(--f)}.cpi.c{border-left:4px solid var(--c)}.cpi.m{border-left:4px solid #8a94a6}
+.topcta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 20px;padding:10px 20px;border-radius:9999px;background:var(--accent);color:#1a0508;font-weight:700;font-size:16px;line-height:1.4;text-align:center}
+.topcta:hover{text-decoration:none;opacity:.92}
+@media (prefers-reduced-motion:no-preference){.bft i{transition:width .4s ease-out}}
+.tablewrap.fit th[scope=row]{white-space:normal;background:transparent;color:var(--ink);font-weight:700;min-width:8em}
+/* 2026-11-30 J923：日付は行をまたがない／ロゴの「相棒」は太さ700まで（K86・極太は使わない） */
+time{white-space:nowrap}
+.nav .logo b{font-weight:700}
+.tablewrap.fit table{min-width:0}
+.tablewrap.fit th,.tablewrap.fit td{white-space:normal}
+.tablewrap caption.vt{font-size:14px;font-weight:700;color:var(--sub);padding:0 0 8px;text-align:left;caption-side:top}
+@supports (grid-template-columns:subgrid){
+  .kfg{grid-template-columns:auto 1fr;gap:8px 0}
+  .kfi{grid-column:1/-1;grid-template-columns:subgrid;column-gap:14px}
+}
+@media (min-width:640px){.kfg{grid-template-columns:1fr}@supports (grid-template-columns:subgrid){.kfg{grid-template-columns:auto 1fr}}}
+/* 目次リンクのタップ標的48px（K86）・見出しと同じ文節折り */
+nav.card ol{padding-left:1.4em}nav.card a{display:inline-flex;align-items:center;min-height:48px;word-break:auto-phrase;text-wrap:balance}

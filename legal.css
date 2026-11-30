@@ -18,3 +18,8 @@ ul{padding-left:1.2em;margin:8px 0}li{margin:5px 0}
 .muted{color:var(--dim);font-size:14px;margin-top:30px}
 .btn{display:inline-block;background:#c9202f;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:12px;margin-top:8px}
 .logo{font-weight:700;font-size:15px;margin-bottom:16px}.logo b{color:var(--accent)}
+/* 2026-11-30 J923：本文リンクは下線で識別／日付は行をまたがない／戻るリンクのタップ標的48px／ロゴの太さ700まで（K83・K86） */
+p a:not(.btn),li a:not(.btn),dd a{text-decoration:underline;text-underline-offset:3px}
+time{white-space:nowrap}
+.back{display:inline-flex;align-items:center;min-height:48px}
+.logo b{font-weight:700}

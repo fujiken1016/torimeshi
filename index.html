@@ -14,6 +14,7 @@
 <meta name="twitter:image" content="https://meshi.mainichi-lab.com/og_meshi.jpg">
 <meta property="og:description" content="1日の目標カロリーとPFCを自動計算。食品リストから選んで記録し、今日の残りが分かる。インストール不要・無料。">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="トレ飯相棒">
 <meta property="og:url" content="https://meshi.mainichi-lab.com/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- ホーム画面追加でアプリのように全画面起動させる -->
@@ -46,7 +47,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:0}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
-.logo{font-weight:700;font-size:20px}.logo b{color:var(--accent)}
+.logo{font-weight:700;font-size:20px}.logo b{color:var(--accent);font-weight:700}
 .top-r{display:flex;align-items:center;gap:10px}.gear{font-size:18px;opacity:.65}
 .mode-pill{font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 .mode-pill.bulk{color:var(--f);border-color:#5a4a1f}.mode-pill.cut{color:var(--c);border-color:#1f465a}.mode-pill.keep{color:var(--sub)}
@@ -108,7 +109,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .ob h1.kick{font-size:14px;font-weight:700;line-height:1.6;color:var(--accent);margin:0 0 6px}
 .ob .lead{color:var(--sub);font-size:14px;font-weight:600;margin-bottom:26px;line-height:1.65}
 .ob-links{margin-top:18px;font-size:14px;color:var(--dim);line-height:2;text-align:center}
-.ob-links a{color:var(--sub);text-decoration:none}
+.ob-links a{color:var(--sub);text-decoration:underline;text-underline-offset:3px}
 .ob-links a:hover{text-decoration:underline}
 .target-preview{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0 24px}
 .target-preview .t{font-size:14px;font-weight:700;color:var(--sub);margin-bottom:12px}
