@@ -148,4 +148,4 @@ time{white-space:nowrap}
 }
 @media (min-width:640px){.kfg{grid-template-columns:1fr}@supports (grid-template-columns:subgrid){.kfg{grid-template-columns:auto 1fr}}}
 /* 目次リンクのタップ標的48px（K86）・見出しと同じ文節折り */
-nav.card ol{padding-left:1.4em}nav.card a{display:inline-flex;align-items:center;min-height:48px;word-break:auto-phrase;text-wrap:balance}
+nav.card ol{padding-left:1.4em}nav.card a{display:inline-flex;align-items:center;min-height:48px;min-width:48px;word-break:auto-phrase;text-wrap:balance}
