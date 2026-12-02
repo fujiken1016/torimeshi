@@ -26,6 +26,32 @@
 <style>nav.card ol{padding-left:1.4em}nav.card a{display:inline-flex;align-items:center;min-height:48px}h1,h2,h3,table td,nav.card a{word-break:auto-phrase;text-wrap:balance}</style>
 <style id="j1170">
 .page-updated{text-wrap:balance}.page-updated time{white-space:nowrap}</style>
+<style id="j1186">
+.j18w{--bd:var(--line);--text:var(--ink)}
+/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
+.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 12px 14px;margin:12px 0 0}
+.book.j18 .t{font-size:16px;font-weight:700;line-height:1.6;color:var(--text);word-break:auto-phrase;text-wrap:pretty}
+.book.j18 .by{font-size:14px;color:var(--sub);margin-top:2px}
+.book.j18 p{margin-top:8px;font-size:15px;line-height:1.8}
+.j18w .book.j18{border:0;background:none;padding:10px 0 0;margin:6px 0 0}
+/*J1139 K95：表紙は左に浮かせて文字を回り込ませる（表紙の下に空白を作らない）。表紙104×146＝1:1.4・手本7件の中央値＝design_guidelines §5-2-e*/
+.j18-row{display:contents}.book.j18{display:flow-root}.book.j18 .buy,.book.j18 .alt{clear:both}
+.j18-cover{float:left;width:104px;height:146px;margin:0 12px 6px 0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.j18-main{min-width:0}
+.j18-main .t{margin-top:0}
+.j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.j18-rate b{color:var(--text);white-space:nowrap}
+.j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.book.j18 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;text-align:center;text-wrap:balance;word-break:auto-phrase}
+.book.j18 .buy:hover{filter:brightness(1.12)}
+.book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
+.j18-why{margin-top:8px;font-size:15px;line-height:1.8}
+@media(min-width:700px){.j18-cover{width:120px;height:168px;margin-right:16px}}
+.j18w .j18-main{display:flow-root}
+.j18w p .j18-chip{margin:0 8px 0 0}
+.j18w .book.j18{border:0;background:none;padding:10px 0 0;margin:6px 0 0}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -260,7 +286,26 @@
 
   <figure class="vf"><div class="kfg"><div class="kfi f"><div class="kfn">約0.8<small>g</small></div><div class="kfl">たんぱく質のずれの最大（ゆで卵）</div></div><div class="kfi c"><div class="kfn">1<small>g以内</small></div><div class="kfl">ほかの品のずれ（おおむね）</div></div><div class="kfi m"><div class="kfn">6<small>品</small></div><div class="kfl">成分表と見比べた品数</div></div></div><figcaption>図：内蔵表と日本食品標準成分表（八訂）増補2023年の比較（2026年11月13日）。概算として使える範囲です。</figcaption></figure>
 
-  <h2 id="chui">この表を使うときの注意</h2>
+  <div class="card j18w">
+<p style="margin:0 0 6px"><span class="j18-chip">PR</span><b>筋トレと栄養の関係を、本でも整理したい人へ。</b></p>
+<p style="margin:0">たんぱく質1gあたりのkcalの表が読めたら、次はトレーニングと食事をどう組み合わせるかです。栄養の情報やレシピまで載せた筋トレの本があります。</p>
+<div class="book j18" data-aff="RAKUTEN_MESHI_KCALGRAM_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/hgc/5684fd12.0952a564.5684fd13.520271a6/_RTLink143607?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16605810%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="筋トレと栄養の科学（新版）の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4062/9784405094062.jpg?_ex=200x200" width="104" height="146" alt="筋トレと栄養の科学（新版）の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t"><span style="white-space:nowrap">筋トレと栄養の科学</span>（新版）</div>
+      <div class="by"><span style="white-space:nowrap">坂詰真二、石川三知／</span><wbr><span style="white-space:nowrap">新星出版社</span></div>
+      <p class="j18-rate"><b>5点満点中4.0</b> <span style="white-space:nowrap">（4件・12/2時点）</span></p>
+    </div>
+  </div>
+  <p class="j18-why" style="clear:both">向く人：表の数字を、トレーニングと食事の全体像の中で整理したい人。向かない人：持病や通院中で食事の量を指示されている人は、本ではなく医師・管理栄養士に。</p>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/hgc/5684fd12.0952a564.5684fd13.520271a6/_RTLink143607?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16605810%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><span><span style="white-space:nowrap">楽天ブックスで詳細を見る</span> <span style="white-space:nowrap">1,650円（12/2時点）</span></span></a>
+  <a class="alt" data-aff="AMAZON_MESHI_KCALGRAM_A" href="https://www.amazon.co.jp/dp/4405094063?tag=mainichilab01-22" target="_blank" rel="sponsored noopener">Amazonで見る ↗</a>
+  <p style="margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--sub)">価格とレビューは楽天ブックスの<span style="white-space:nowrap">2026年12月2日時点</span>の表示で、変わることがあります。Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
+</div>
+</div>
+
+<h2 id="chui">この表を使うときの注意</h2>
   <div class="caution">
     <div class="ct">ご確認ください</div>
     <p>この記事の数字は、トレ飯相棒の内蔵表と計算式の実行結果にもとづく一般的な目安・概算です。必要な量は、年齢・体格・活動量・持病・服薬によって変わります。特定の効果を保証するものではありません。</p>
