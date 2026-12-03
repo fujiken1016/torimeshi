@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://meshi.mainichi-lab.com/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://meshi.mainichi-lab.com/read/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/pfc-basics</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/food-log-habit</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meshi.mainichi-lab.com/read/eating-out-guide</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/eating-out-guide</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/weight-plateau</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/protein-per-kg</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/calorie-mifflin</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/protein-kcal-per-gram</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meshi.mainichi-lab.com/read/gyudon-combo-pfc</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/gyudon-combo-pfc</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/fat-08-per-kg-cut</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/carb-per-kg-bowl</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/protein-per-meal</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -27,10 +27,11 @@
   <url><loc>https://meshi.mainichi-lab.com/read/fiber-per-day-foods</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/egg-size-kcal-protein</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/staple-one-sv-kcal</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meshi.mainichi-lab.com/read/mcdonalds-protein-kcal-set</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/mcdonalds-protein-kcal-set</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/conbini-salad-chicken-protein</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/famima-hot-snack-protein-28g</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meshi.mainichi-lab.com/read/conbini-bento-noodle-pfc</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/conbini-bento-noodle-pfc</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/cut-deficit-pfc-carbs</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meshi.mainichi-lab.com/read/bulk-pfc-kcal-per-kg</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meshi.mainichi-lab.com/read/teishoku-chain-1shoku-waku</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
