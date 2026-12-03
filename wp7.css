@@ -1,0 +1,6 @@
+/* wp7.css v1（WP-7・J1259・2026-12-04）＝共有CSS保留の解禁分。既存CSSは書き換えず、このファイルを後から重ねる（戻し方＝HTML の <!-- wp7:v1 --> の link を外す＝tools/cta/wp7_wire.py --unwire）。
+   凍結面（J1118/J1133 の A/B・各波の判定面）には配線していない＝12/17 以降に --allow-frozen で配る。 */
+/* J1170：本文行間 1.85→1.75（手本 1.62〜1.75）／J1237 T1・T3b：三線表・等幅数字 */
+html,body{line-height:1.75}
+th,td{border-left:0;border-right:0;font-variant-numeric:tabular-nums}
+th{border-bottom:2px solid var(--line)}
