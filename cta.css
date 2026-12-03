@@ -1,0 +1,102 @@
+/* cta.css v1.0.0 (2026-12-04) — 外部送客(CTA)部品の共有CSS。仕様＝memory/cta_design_spec_2026-12-04.md §3-§4
+   正本＝~/Desktop/claude/tools/cta/cta.css。全サイト同一md5で配る（tools/cta_distribute.sh）。サイトごとの違いは cta-tokens.css（skins/）だけ。
+   🔴 既存の共有CSSは書き換えない。セレクタは全部 cta- 接頭辞＝足しても既存の見た目は1pxも変わらない。
+   🔴 <a> を入れ子にしない／ボタンの文言は <span class="l1"> に入れる（flex列のため。素のテキスト1個だけなら可）／絵は描かない。
+   読み込み順＝cta.css → cta-tokens.css（後勝ちでスキンが上書きする） */
+
+/* ── トークン ──
+   色（--cta-act / --cta-act-on / --cta-edge / --cta-act-text / --cta-deal-* / 順位色）は cta-tokens.css（skins/）が定義する＝cta.css と必ず組で読む（cta_wire.py が2行とも足す）。
+   🔴 色の16進をここに置かない：design_audit の B) は「最初に出た宣言」だけを拾うので、既定（明るい面）の値を置くと暗い面のサイトで偽の NG が出る（2026-12-04 実測）。
+   ここにあるのは形と、サイトの既存トークン（--ink 等。無ければ括弧内の値）への写像だけ。 */
+:root{
+  --cta-r:8px;--cta-h:52px;
+  --cta-ink:var(--ink,#1c1b29);--cta-muted:var(--muted,#53536b);--cta-line:var(--line,#d9d6e6);
+  --cta-surface:var(--surface,#ffffff);--cta-soft:var(--soft,#f6f3fc);--cta-brand:var(--brand,#6a1fc7)}
+
+/* hidden 属性は display を持つ部品にも必ず効かせる（期限切れ・A/B の非表示腕） */
+.cta-card[hidden],.cta-rank[hidden],.cta-lead[hidden],.cta-bar[hidden],.cta-deal[hidden],.cta-banner[hidden],.cta-stores[hidden],.cta-card [hidden],.cta-rank [hidden],.cta-lead [hidden],.cta-banner [hidden],[data-cta-exp] [hidden]{display:none!important}
+
+/* ── 主・副ボタン ── */
+html a.cta-btn,html a.cta-btn:visited{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:var(--cta-h);margin:14px 0 6px;padding:10px 16px;border:0;border-radius:var(--cta-r);background:var(--cta-act);color:var(--cta-act-on);font-family:inherit;font-size:1.0625rem;line-height:1.4;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 4px 0 var(--cta-edge);clear:both;word-break:auto-phrase;text-wrap:balance;-webkit-tap-highlight-color:transparent}
+html a.cta-btn .l1{display:block;min-width:0;max-width:100%}
+html a.cta-btn .l2{display:block;min-width:0;max-width:100%;font-size:.9375rem;font-weight:600;line-height:1.4}
+html a.cta-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-edge)}
+html a.cta-btn:focus-visible,html a.cta-cover:focus-visible{outline:3px solid var(--cta-ink);outline-offset:2px}
+@media(hover:hover){html a.cta-btn:hover{filter:brightness(.94)}}
+html a.cta-btn--sub,html a.cta-btn--sub:visited{background:var(--cta-surface);color:var(--cta-act-text);box-shadow:inset 0 0 0 2px var(--cta-act),0 3px 0 var(--cta-line)}
+html a.cta-btn--sub:active{box-shadow:inset 0 0 0 2px var(--cta-act)}
+@media(min-width:700px){html a.cta-btn{width:fit-content;min-width:320px;max-width:100%}}
+@media(prefers-reduced-motion:reduce){html a.cta-btn:active{transform:none}}
+
+/* ── PR チップ・PR 注記（冒頭の1枠） ── */
+.cta-pr{display:inline-block;margin:0 8px 0 0;padding:0 8px;border:1px solid var(--cta-line);border-radius:4px;background:var(--cta-surface);color:var(--cta-muted);font-size:.875rem;font-weight:700;line-height:1.6;vertical-align:middle}
+.cta-pr-note{margin:16px 0;padding:12px 14px;border-radius:4px;background:var(--cta-soft);color:var(--cta-ink);font-size:.875rem;line-height:1.7}
+
+/* ── 特典バッジ（「いま得な情報」。主ボタンの直上） ── */
+.cta-deal{word-break:auto-phrase;text-wrap:balance;display:block;clear:both;box-sizing:border-box;margin:10px 0 0;padding:8px 12px;border:1px solid var(--cta-deal-line);border-radius:4px;background:var(--cta-deal-bg);color:var(--cta-deal-fg);font-size:.875rem;line-height:1.6;font-weight:700}
+.cta-deal small{display:block;margin:2px 0 0;font-size:.875rem;font-weight:400;color:var(--cta-deal-fg)}
+
+/* ── 書影／商品画像つきカード（型A） ── */
+.cta-card{display:flow-root;box-sizing:border-box;margin:24px 0;padding:16px;border:1px solid var(--cta-line);border-radius:8px;background:var(--cta-surface);color:var(--cta-ink);box-shadow:0 1px 2px rgba(0,0,0,.12);word-break:auto-phrase;text-wrap:pretty}
+.cta-card__hd{margin:0 0 12px;font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+html a.cta-cover{float:left;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:96px;height:134px;margin:0 14px 14px 0;padding:0;border:1px solid var(--cta-line);border-radius:4px;background:#fff;overflow:hidden;text-decoration:none}
+.cta-cover img{display:block;width:100%;height:100%;object-fit:contain}
+html a.cta-cover--sq{width:104px;height:104px}
+.cta-card__tt{margin:0;font-size:1.0625rem;line-height:1.6;font-weight:700;color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+.cta-card__by{margin:2px 0 0;font-size:.9375rem;line-height:1.6;color:var(--cta-muted)}
+.cta-card__why{margin:8px 0 0;font-size:1rem;line-height:1.8;color:var(--cta-ink)}
+.cta-card__nt{margin:8px 0 0;font-size:.875rem;line-height:1.7;color:var(--cta-muted)}
+@media(max-width:340px){.cta-card{padding:12px}html a.cta-cover{margin-right:10px}}
+
+/* ── 結論枠（型C・冒頭〜20%と末尾） ── */
+.cta-lead{box-sizing:border-box;margin:20px 0;padding:16px;border:1px solid var(--cta-line);border-top:3px solid var(--cta-act);border-radius:8px;background:var(--cta-surface);color:var(--cta-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.cta-lead__hd{margin:0 0 12px;font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+.cta-lead__list{margin:0;padding:0;list-style:none}
+.cta-lead__list>li{padding:12px 0;border-top:1px solid var(--cta-line)}
+.cta-lead__list>li:first-child{padding-top:0;border-top:0}
+.cta-lead__list>li:last-child{padding-bottom:0}
+.cta-lead__nm{margin:0;font-size:1.0625rem;line-height:1.4;font-weight:700;color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+.cta-lead__why{margin:2px 0 0;font-size:1rem;line-height:1.7;color:var(--cta-ink);word-break:auto-phrase;text-wrap:pretty}
+
+/* ── ランキング行（型R）：h3 が「順位バッジ＋名前」を内包する（見出しの前に兄弟が無い＝スクリーンリーダーは「1位 ○○」と読む） ── */
+.cta-rank-list{margin:24px 0;padding:0;list-style:none;display:grid;gap:16px}
+.cta-rank{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;box-sizing:border-box;margin:0;padding:16px;border:1px solid var(--cta-line);border-radius:8px;background:var(--cta-surface);color:var(--cta-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.cta-rank__hd{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--cta-ink)}
+.cta-rank__nm{flex:1 1 auto;min-width:0;padding-top:3px;word-break:auto-phrase;text-wrap:balance}
+.cta-rank__no{flex:0 0 32px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;border:1px solid var(--cta-line);border-radius:50%;font-size:1rem;font-weight:700;line-height:1;color:var(--cta-ink)}
+.cta-rank:nth-child(1) .cta-rank__no{background:var(--cta-g);border-color:var(--cta-g);color:var(--cta-rank-fg)}
+.cta-rank:nth-child(2) .cta-rank__no{background:var(--cta-s);border-color:var(--cta-s);color:var(--cta-rank-fg)}
+.cta-rank:nth-child(3) .cta-rank__no{background:var(--cta-b);border-color:var(--cta-b);color:var(--cta-rank-fg)}   /* 4位以降は無色（色数を増やさず序列を見せる） */
+.cta-rank__tags{margin:0 0 0 44px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cta-rank__tags li{margin:0;padding:0 8px;border:1px solid var(--cta-line);border-radius:4px;font-size:.875rem;line-height:1.7;color:var(--cta-muted)}
+.cta-rank__why{margin:0;font-size:1rem;line-height:1.75;color:var(--cta-ink);word-break:auto-phrase;text-wrap:pretty}
+.cta-rank .cta-btn{margin:4px 0 4px}
+.cta-rank .cta-deal{margin:0}
+.cta-facts{box-sizing:border-box;margin:0;display:grid;grid-template-columns:minmax(6em,34%) minmax(0,1fr);border:1px solid var(--cta-line);border-radius:4px;overflow:hidden;font-size:.9375rem;line-height:1.6;color:var(--cta-ink)}
+.cta-facts dt,.cta-facts dd{margin:0;padding:10px 12px;border-top:1px solid var(--cta-line)}
+.cta-facts dt:first-of-type,.cta-facts dt:first-of-type+dd{border-top:0}
+.cta-facts dt{background:var(--cta-soft);font-weight:700;color:var(--cta-ink)}
+.cta-facts dd{color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+
+/* ── ストア並び（楽天・Amazon・Yahoo） ── */
+.cta-stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:12px 0 4px}
+.cta-stores a.cta-btn{margin:0;min-height:56px;padding:8px 10px;font-size:1rem;width:100%;min-width:0}
+.cta-stores a.cta-btn .l2{font-size:.875rem}
+
+/* ── ASP バナー枠（素材は改変しない・拡大しない） ── */
+.cta-banner{margin:16px auto;text-align:center}
+.cta-banner a{line-height:0}
+.cta-banner img{max-width:100%;height:auto;border:0}
+.cta-banner img[width="1"],.cta-banner img[height="1"]{width:1px;height:1px;position:absolute}
+.cta-banner__frame{display:block;box-sizing:border-box;width:fit-content;max-width:100%;margin:0 auto;padding:0;border:1px solid var(--cta-line);border-radius:4px;overflow:hidden;line-height:0}
+.cta-banner__cap{margin:6px 0 0;font-size:.875rem;line-height:1.6;color:var(--cta-muted)}
+
+/* ── 追従バー（画面下固定・1本まで・cta.js が .is-on を付ける。JS 無効なら出ない） ── */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;box-sizing:border-box;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--cta-surface);color:var(--cta-ink);border-top:1px solid var(--cta-line);box-shadow:0 -2px 8px rgba(0,0,0,.12);visibility:hidden;transform:translateY(100%);transition:transform .2s ease,visibility 0s linear .2s}
+.cta-bar.is-on{visibility:visible;transform:none;transition:transform .2s ease}
+.cta-bar__in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:720px;margin:0 auto}
+.cta-bar__tx{flex:1 1 120px;min-width:0;margin:0;font-size:.875rem;line-height:1.4;font-weight:700;color:var(--cta-ink);word-break:auto-phrase;text-wrap:balance}
+html .cta-bar a.cta-btn{flex:0 0 auto;width:auto;min-width:132px;min-height:48px;margin:0;padding:8px 14px;font-size:1rem;box-shadow:0 3px 0 var(--cta-edge)}
+body.cta-has-bar{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.cta-bar,.cta-bar.is-on{transition:none}}
+@media print{.cta-bar{display:none}}

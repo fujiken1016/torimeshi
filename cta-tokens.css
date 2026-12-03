@@ -1,0 +1,9 @@
+/* cta-tokens C — 暗色面（雀トレ・トレ飯・勝負ラボ系の既定）：金 #FFD54A。仕様 §3-3 */
+:root{--cta-act:#FFD54A;--cta-act-on:#141414;--cta-edge:#9A7B0A;--cta-act-text:#FFD54A;--cta-r:8px;--cta-h:52px;
+  --cta-surface:var(--card,#141c3a);--cta-soft:rgba(255,255,255,.06);--cta-line:rgba(255,255,255,.18);
+  --cta-ink:var(--text,#eef2ff);--cta-muted:var(--ink-dim,#a7b3a4);
+  --cta-deal-bg:#2a1608;--cta-deal-fg:#FFB38A;--cta-deal-line:#FF7A45;
+  --cta-g:#F2B50D;--cta-s:#D5D8DE;--cta-b:#E0A878;--cta-rank-fg:#1c1b29;--cta-star:#FFD54A}
+
+/* トレ飯：サイトの既存トークンへ写像（WP-4） */
+:root{--cta-ink:var(--ink,#f3f6fa);--cta-muted:var(--sub,#8b96a8);--cta-line:var(--line,#252b37)}
