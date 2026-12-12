@@ -138,6 +138,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .searchbar{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:16px;font-weight:600;padding:11px 14px;outline:none;margin-bottom:10px}
 .searchbar:focus{border-color:var(--accent)}
 .analyzing{text-align:center;padding:18px;color:var(--sub);font-weight:700;font-size:14px}
+/* J888(K83) スケルトンスクリーン：AI解析待ちに結果カードと同じ骨組みを1.4秒周期で流す／シェイク：入力ミスで0.4秒・左右6px。reduced-motion は下の全体指定で静止 */
+.skel-card{background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:16px;margin-top:10px}
+.skel{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,.16) 25%,rgba(127,127,127,.32) 37%,rgba(127,127,127,.16) 63%);background-size:400% 100%;animation:skel 1.4s ease infinite}
+.skel.t{height:22px;width:58%;margin-bottom:12px}.skel.c{height:16px;width:80%;margin-bottom:14px}.skel.b{height:44px;margin-bottom:14px}.skel.s{height:18px;margin-bottom:16px}.skel.go{height:52px;border-radius:14px}
+@keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes shk{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.shk{animation:shk .4s ease-in-out}.bad{outline:2px solid #ff6b6b;outline-offset:2px}
 .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 10px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .foodgrid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;max-height:196px;overflow-y:auto}
@@ -485,7 +492,7 @@ function initOnboard(){
   document.querySelectorAll('#onboard .o').forEach(el=>el.addEventListener('input',obPreview));
   segify('ob-sex',s=>{obSex=s;obPreview()},'s');segify('ob-mode',m=>{obMode=m;obPreview()},'m');segify('ob-act',a=>{obAct=parseFloat(a);obPreview()},'a');
   document.getElementById('ob-go').onclick=()=>{const o=readOb();
-    if(!o.w||!o.h){toast('体重と身長を入れてくれ💪');return}
+    if(!o.w||!o.h){const bad=!o.w?'ob-w':'ob-h';shk(document.getElementById(bad));document.getElementById(bad).focus();toast(!o.w?'体重を入れてくれ💪':'身長を入れてくれ💪');return}
     S={...o,buddy:'ゲイン',days:{},weights:[{k:todayKey(),w:o.w}]};save();
     document.getElementById('onboard').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render();
     setTimeout(()=>celebrate('相棒契約、成立だ🤝','これからよろしくな。まず一食、記録してみよう。'),300);};
@@ -593,7 +600,7 @@ function openChat(){
 function esc(s){return (s+'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 async function sendChat(){
   const inp=document.getElementById('chatin'),log=document.getElementById('chatlog');
-  const msg=inp.value.trim();if(!msg)return;inp.value='';
+  const msg=inp.value.trim();if(!msg){shk(inp);toast('メッセージを入れてから送ってくれ');return}inp.value='';
   S.chat=S.chat||[];S.chat.push({role:'user',text:msg});save();
   log.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(msg)}</div><div class="msg b typing" id="typing">…考え中</div>`);
   log.scrollTop=9e9;
@@ -632,7 +639,7 @@ async function onPhoto(e){
   rd.onload=async ev=>{const img=ev.target.result;
     document.getElementById('drop-inner').innerHTML=`<img src="${img}">`;
     const area=document.getElementById('result-area');
-    area.innerHTML=`<div class="analyzing"><div class="spin"></div>解析中…料理を見てる👀</div>`;
+    area.innerHTML=`<div class="analyzing" role="status">解析中…料理を見てる👀</div><div class="skel-card" aria-hidden="true"><i class="skel t"></i><i class="skel c"></i><i class="skel b"></i><i class="skel s"></i><i class="skel s"></i><i class="skel s"></i><i class="skel go"></i></div>`;
     try{const r=await api('/api/analyze',{image:img,mode:S.mode});
       draft={name:r.name,emoji:'🍽️',img,portion:1,P:r.P,F:r.F,C:r.C};
       renderResult('🤖 AI推定：'+(r.note||'たぶんこれ。違ったら下で直して'));
@@ -669,6 +676,7 @@ function commitMeal(){const P=Math.round(draft.P*draft.portion),F=Math.round(dra
 
 /* toast/celebrate */
 let toastT;
+function shk(el){if(!el)return;el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk','bad');setTimeout(()=>el.classList.remove('shk'),450);setTimeout(()=>el.classList.remove('bad'),2500)}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2400)}
 function celebrate(h,p){const el=document.createElement('div');el.className='celebrate';
   el.innerHTML=`<div class="big">🏆</div><div class="h">${h}</div><div class="p">${p}</div>`;document.body.appendChild(el);
@@ -705,7 +713,7 @@ function drawChart(ws){const svg=document.getElementById('wchart');
     <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#ff4d5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#0c0e12" stroke="#ff4d5e" stroke-width="2"/>`).join('')}`;}
 function openWeight(){const cur=(S.weights&&S.weights.slice(-1)[0]&&S.weights.slice(-1)[0].w)||S.w;
-  const val=prompt('今日の体重（kg）は？',cur);if(!val)return;const w=parseFloat(val);if(!w)return;
+  const val=prompt('今日の体重（kg）は？',cur);if(!val)return;const w=parseFloat(val);if(!w){toast('体重は数字で入れてくれ（例 72.5）');return}
   const tk=todayKey();S.weights=S.weights||[];const ex=S.weights.find(x=>x.k===tk);if(ex)ex.w=w;else S.weights.push({k:tk,w});
   S.w=w;save();renderHist();toast('体重を記録したよ📈');}
 
@@ -721,7 +729,8 @@ function markSeg(id,attr,val){document.getElementById(id).querySelectorAll('butt
 function setPreview(){const o={w:parseFloat(v('set-w'))||S.w,h:parseFloat(v('set-h'))||S.h,age:parseInt(v('set-age'))||S.age,sex:setSex,mode:setMode,act:setAct};
   const t=calcTargets(o);document.getElementById('set-p').textContent=t.P+'g';document.getElementById('set-f').textContent=t.F+'g';
   document.getElementById('set-c').textContent=t.C+'g';document.getElementById('set-k').textContent=t.kcal;}
-function saveSettings(){S.buddy=document.getElementById('set-name').value.trim()||'ゲイン';
+function saveSettings(){if(!(parseFloat(v('set-w'))>0)){shk(document.getElementById('set-w'));toast('体重を数字で入れてくれ');return}
+  S.buddy=document.getElementById('set-name').value.trim()||'ゲイン';
   S.w=parseFloat(v('set-w'))||S.w;S.h=parseFloat(v('set-h'))||S.h;S.age=parseInt(v('set-age'))||S.age;S.sex=setSex;S.mode=setMode;S.act=setAct;save();go('home');render();toast('目標を更新したよ💪');}
 function cycleMode(){const o=['cut','keep','bulk'];S.mode=o[(o.indexOf(S.mode)+1)%3];save();render();toast(MODE_JP[S.mode]+'に切り替え')}
 function resetAll(){if(confirm('すべてのデータを消す？')){localStorage.removeItem(KEY);location.reload()}}
