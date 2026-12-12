@@ -57,7 +57,14 @@
 }
 @media(min-width:600px){.plist{display:grid;grid-auto-rows:1fr;gap:12px}.plist li{margin:0}.pcard{height:100%}}
 </style>
-<!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><style id="j1501">
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:560px){.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.stat b{display:block;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.3;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.9375rem;line-height:1.6;color:var(--sub);margin-top:2px;text-wrap:balance;word-break:auto-phrase}
+</style>
+</head>
 <body>
 <div class="wrap">
 
@@ -127,6 +134,19 @@
 
   <h2 id="s0b">体重別の目安を表にした記事（9本）</h2>
   <p>体重別の早見表を、公開されている式と目標量から計算した記事です。2026年11月に公開しました。</p>
+  <div class="tablewrap fit">
+    <table>
+      <caption class="vt" style="text-align:left">男性70kgの数字だけ先に見る（各記事の要約から）</caption>
+      <thead><tr><th scope="col">知りたいこと</th><th scope="col">70kgの数字</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/read/protein-per-meal">たんぱく質は1食に何g</a></th><td>28g（体重×0.4g）</td></tr>
+        <tr><th scope="row"><a href="/read/carb-per-kg-bowl">炭水化物は1日に何g</a></th><td>減量期238g・維持期350g・増量期409g</td></tr>
+        <tr><th scope="row"><a href="/read/fat-08-per-kg-cut">減量期の脂質0.8g/kg</a></th><td>カロリーの23.7%</td></tr>
+        <tr><th scope="row"><a href="/read/cut-400-per-week">−400kcalは1週間で</a></th><td>0.4kg減（週0.57%）</td></tr>
+        <tr><th scope="row"><a href="/read/bulk-300-per-week">+300kcalは1週間で</a></th><td>約0.27kg増</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <ul class="plist">
     <li>
@@ -214,6 +234,7 @@
 
   <h2 id="s0c">食品・外食の数字を数えた記事（14本）</h2>
   <p>公式の栄養成分表や日本食品標準成分表で、食品ごとの数字を並べた記事です。2026年11月に公開しました。</p>
+  <div class="stats"><div class="stat"><b>0品</b><span>セブン・ローソンの弁当・麺408品のうち、たんぱく質56g以上</span></div><div class="stat"><b>0品</b><span>松屋・やよい軒・大戸屋の定食129品のうち、4つの枠に収まる</span></div><div class="stat"><b>0品</b><span>ココイチ標準ライス300gの34品のうち、4つの枠に収まる</span></div><div class="stat"><b>23品</b><span>モスバーガー62品のうち、4つの枠に収まる</span></div></div>
 
   <ul class="plist">
     <li>
