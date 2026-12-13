@@ -455,6 +455,8 @@ let promoDismissed=false;
 let S=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+/* GA4 計測（J1761）：送るのはイベント名と区分だけ。体重・身長・年齢・食品名など入力値は送らない */
+function track(n,p){try{if(typeof window.gtag==='function'){p=p||{};p.transport_type='beacon';window.gtag('event',n,p)}}catch(e){}}
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function fmtDate(k){const[y,m,d]=k.split('-');return m+'/'+d}
 function bname(){return (S&&S.buddy)||'ゲイン'}
@@ -485,6 +487,7 @@ function readOb(){return{w:parseFloat(v('ob-w')),h:parseFloat(v('ob-h')),age:par
 const OB_RANGE={w:[30,300,'体重','kg'],h:[100,230,'身長','cm'],age:[12,100,'年齢','歳']};
 function obRangeBad(o){for(const k of ['w','h','age']){const r=OB_RANGE[k],x=o[k];if(!(x>=r[0]&&x<=r[1]))return k}return null}
 function obPreview(){const o=readOb(),ex=!o.w;
+  if(!ex&&!window._calcSent&&o.w>=30&&o.w<=300){window._calcSent=1;track('calc_run',{mode:obMode})}
   const defH=!o.h,defA=!o.age;
   if(ex){o.w=72;o.h=o.h||172;o.age=o.age||30;}
   else{o.h=o.h||172;o.age=o.age||30;}
@@ -508,7 +511,7 @@ function initOnboard(){
   document.getElementById('ob-go').onclick=()=>{const o=readOb();
     if(!o.w||!o.h||!o.age){const bad=!o.w?'ob-w':!o.h?'ob-h':'ob-age';shk(document.getElementById(bad));document.getElementById(bad).focus();toast(!o.w?'体重を入れてくれ💪':!o.h?'身長を入れてくれ💪':'年齢を入れてくれ💪');return}
     const rb=obRangeBad(o);if(rb){const r=OB_RANGE[rb],id=rb==='w'?'ob-w':rb==='h'?'ob-h':'ob-age';shk(document.getElementById(id));document.getElementById(id).focus();toast(r[2]+'は'+r[0]+'〜'+r[1]+r[3]+'で入れてくれ');return}
-    S={...o,buddy:'ゲイン',days:{},weights:[{k:todayKey(),w:o.w}]};save();
+    S={...o,buddy:'ゲイン',days:{},weights:[{k:todayKey(),w:o.w}]};save();track('onboard_start',{mode:o.mode});
     document.getElementById('onboard').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render();
     setTimeout(()=>celebrate('相棒契約、成立だ🤝','これからよろしくな。まず一食、記録してみよう。'),300);};
   obPreview();
@@ -695,7 +698,7 @@ function slider(k,label,val,cls,color){const max=Math.max(80,val*2);
 function commitMeal(){const P=Math.round(draft.P*draft.portion),F=Math.round(draft.F*draft.portion),C=Math.round(draft.C*draft.portion);
   const meal={name:draft.name,emoji:draft.emoji,img:draft.img,P,F,C,kcal:P*4+F*9+C*4};
   const tk=todayKey();if(!S.days[tk])S.days[tk]={meals:[]};const before=dayTotals().P,t=S.targets;
-  S.days[tk].meals.push(meal);save();const after=dayTotals().P;closeSheet();render();
+  S.days[tk].meals.push(meal);save();track('meal_save');const after=dayTotals().P;closeSheet();render();
   if(before<t.P&&after>=t.P)celebrate('P目標クリア！🔥','今日のタンパク質'+t.P+'g、達成だ相棒。');else toast(meal.name+' を記録したよ💪');}
 
 /* toast/celebrate */

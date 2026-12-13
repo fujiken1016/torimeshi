@@ -149,3 +149,11 @@ time{white-space:nowrap}
 @media (min-width:640px){.kfg{grid-template-columns:1fr}@supports (grid-template-columns:subgrid){.kfg{grid-template-columns:auto 1fr}}}
 /* 目次リンクのタップ標的48px（K86）・見出しと同じ文節折り */
 nav.card ol{padding-left:1.4em}nav.card a{display:inline-flex;align-items:center;min-height:48px;min-width:48px;word-break:auto-phrase;text-wrap:balance}
+
+/* 次に読む1本（J1761・2026-12-14）：記事末尾に1本だけ。ラベル＋行全体がタップ標的（高さ56px以上） */
+.next-read{margin:22px 0 8px}
+.next-read .nr-l{display:block;font-size:14px;color:var(--sub,#a9a9be);margin-bottom:6px}
+.next-read .nr-a{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.next-read .nr-a:hover{text-decoration:none;border-color:var(--accent,#ff4d5e)}
+.next-read .nr-t{flex:1;font-weight:700;font-size:16px;line-height:1.5}
+.next-read .nr-arr{font-size:22px;color:var(--accent,#ff4d5e)}
