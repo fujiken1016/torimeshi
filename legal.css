@@ -24,3 +24,5 @@ time{white-space:nowrap}
 .back{display:inline-flex;align-items:center;min-height:48px}
 .logo b{font-weight:700}
 .hero{margin:0 0 22px}.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--card)}
+/* 2026-12-13 J1607：フッターの文字リンクが高さ14pxでタップしにくい → 縦に余白を足して48px以上（K86） */
+.muted a{display:inline-block;padding:17px 2px;margin:-17px 0}
