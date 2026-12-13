@@ -123,7 +123,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .target-preview .g .k{font-size:14px;font-weight:700;color:var(--dim);margin-top:3px}
 .page-updated time{white-space:nowrap}
 .input,.seg button{min-height:48px}
-.ob-calc{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--sub)}.ob-calc:empty{display:none}.ob-warn{display:block;margin:2px 0 4px;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid var(--f);border-radius:8px;color:var(--ink);background:var(--card2)}.ob-calc b{color:var(--ink);font-weight:700}
+.ob-calc{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--sub)}.ob-calc:empty{display:none}.rg{font-weight:400;color:var(--dim);font-size:14px;margin-left:2px;white-space:nowrap}.ob-warn{display:block;margin:2px 0 4px;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid var(--f);border-radius:8px;color:var(--ink);background:var(--card2)}.ob-calc b{color:var(--ink);font-weight:700}
 .sheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;animation:fade .2s}
 .sheet .panel{background:var(--bg);width:100%;max-width:480px;margin:0 auto;border-radius:16px 16px 0 0;border-top:1px solid var(--line);max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding:8px 16px calc(30px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.9,.3,1)}
@@ -243,11 +243,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <p class="hi">よお、相棒。<br>今日から一緒にやってこう。</p>
   <p class="lead">説教はしない。ただ、お前のタンパク質が足りてるかだけは俺が毎日見てる。まず体のこと教えてくれ。</p>
   <div class="two">
-    <div class="field"><label>体重 (kg)</label><input class="input o" id="ob-w" type="number" inputmode="decimal" placeholder="72"></div>
-    <div class="field"><label>身長 (cm)</label><input class="input o" id="ob-h" type="number" inputmode="decimal" placeholder="172"></div>
+    <div class="field"><label>体重 (kg) <span class="rg">30〜300</span></label><input class="input o" id="ob-w" type="number" inputmode="decimal" placeholder="72"></div>
+    <div class="field"><label>身長 (cm) <span class="rg">100〜230</span></label><input class="input o" id="ob-h" type="number" inputmode="decimal" placeholder="172"></div>
   </div>
   <div class="two">
-    <div class="field"><label>年齢</label><input class="input o" id="ob-age" type="number" inputmode="numeric" placeholder="30"></div>
+    <div class="field"><label>年齢 <span class="rg">12〜100</span></label><input class="input o" id="ob-age" type="number" inputmode="numeric" placeholder="30"></div>
     <div class="field"><label>性別</label><div class="seg" id="ob-sex"><button data-s="m" class="on">男性</button><button data-s="f">女性</button></div></div>
   </div>
   <div class="field"><label>いまの目標は？</label>
