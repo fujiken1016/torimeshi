@@ -155,6 +155,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .result .conf{font-size:14px;color:var(--dim);font-weight:700;margin-bottom:14px}.result .conf b{color:var(--ink)}
 .slider-row{margin-bottom:13px}
 .slider-row .sl-top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}.slider-row .sl-top .k{color:var(--sub)}
+.slider-row .sl-top{align-items:center}.sl-in{display:flex;align-items:center;gap:4px}
+.sl-in input{width:84px;height:48px;box-sizing:border-box;background:#0a0c10;border:1px solid var(--line2);border-radius:12px;color:inherit;font:inherit;font-size:16px;font-weight:700;text-align:right;padding:0 10px;-moz-appearance:textfield}
+.sl-in input::-webkit-outer-spin-button,.sl-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sl-in input:focus{outline:none;border-color:var(--accent)}
 input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:8px;background:#0a0c10;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .pmark::-webkit-slider-thumb{background:var(--p)}.fmark::-webkit-slider-thumb{background:var(--f)}.cmark::-webkit-slider-thumb{background:var(--c)}
@@ -674,10 +678,19 @@ function renderResult(conf){
     <button class="btn" onclick="commitMeal()">この内容で記録する ✓</button></div>`;
   document.querySelectorAll('#portion button').forEach(b=>b.onclick=()=>{draft.portion=parseFloat(b.dataset.p);renderResult(conf)});
   ['P','F','C'].forEach(k=>{const s=document.getElementById('sl-'+k);
-    s.addEventListener('input',()=>{draft[k]=parseFloat(s.value)/draft.portion;document.getElementById('slv-'+k).textContent=Math.round(s.value)+'g';});});
+    const n=document.getElementById('slv-'+k);
+    s.addEventListener('input',()=>{draft[k]=parseFloat(s.value)/draft.portion;n.value=Math.round(s.value);n.classList.remove('bad');});
+    n.addEventListener('keydown',e=>{if(['-','+','e','E'].includes(e.key))e.preventDefault()});
+    n.addEventListener('input',()=>{const v=parseFloat(n.value);
+      if(n.value===''||!isFinite(v)||v<0||v>NUM_MAX){if(n.value!=='')shk(n);return}
+      n.classList.remove('bad');if(v>parseFloat(s.max))s.max=Math.ceil(v);s.value=v;draft[k]=v/draft.portion;});
+    n.addEventListener('change',()=>{let v=parseFloat(n.value);
+      if(n.value===''||!isFinite(v)||v<0||v>NUM_MAX){shk(n);toast('0〜'+NUM_MAX+'gの数字で入れてね');v=Math.round(draft[k]*draft.portion)}
+      v=Math.round(v);n.value=v;n.classList.remove('bad');if(v>parseFloat(s.max))s.max=v;s.value=v;draft[k]=v/draft.portion;});});
 }
+const NUM_MAX=1000;
 function slider(k,label,val,cls,color){const max=Math.max(80,val*2);
-  return `<div class="slider-row"><div class="sl-top"><span class="k">${label}</span><span id="slv-${k}" style="color:${color}">${val}g</span></div>
+  return `<div class="slider-row"><div class="sl-top"><span class="k">${label}</span><span class="sl-in" style="color:${color}"><input type="number" inputmode="decimal" id="slv-${k}" min="0" max="${NUM_MAX}" step="1" value="${val}" aria-label="${label}（g）" enterkeyhint="done">g</span></div>
     <input type="range" id="sl-${k}" class="${cls}" min="0" max="${max}" value="${val}" step="1"></div>`}
 function commitMeal(){const P=Math.round(draft.P*draft.portion),F=Math.round(draft.F*draft.portion),C=Math.round(draft.C*draft.portion);
   const meal={name:draft.name,emoji:draft.emoji,img:draft.img,P,F,C,kcal:P*4+F*9+C*4};
