@@ -238,6 +238,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .promo .pa{display:inline-block;margin-top:9px;font-size:14px;font-weight:700;color:#1a1205;background:var(--f);
   border-radius:8px;padding:8px 14px;text-decoration:none}
 .promo .px{position:absolute;top:9px;right:11px;color:var(--dim);font-size:16px;line-height:1;background:none;border:none;padding:2px}
+/* J2041 関連リンクの幅を揃える */
+@media (max-width:640px){.guide .rel{flex-direction:column;align-items:stretch}.guide .rel a{justify-content:space-between}.guide .rel a::after{content:"›";margin-left:12px;color:var(--dim)}}
 </style>
 
 <!-- ONBOARDING -->
