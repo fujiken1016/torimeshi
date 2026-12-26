@@ -74,7 +74,7 @@
       css.textContent =
         '#slc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#fff;color:#1a1a1a;border-top:1px solid #c9ced6;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:14px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}' +
         '#slc .slc-in{max-width:760px;margin:0 auto}' +
-        '#slc p{margin:0 0 8px;font-size:13px;line-height:1.6}' +
+        '#slc p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#1a1a1a}' +
         '#slc a{color:#0b57d0;text-decoration:underline}' +
         '#slc .slc-b{display:flex;gap:10px}' +
         '#slc button{flex:1 1 0;min-height:48px;padding:0 12px;border:2px solid #1a1a1a;border-radius:8px;background:#fff;color:#1a1a1a;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}' +
